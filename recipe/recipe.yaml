@@ -1,10 +1,10 @@
-# from `sqlglotrs/Cargo.toml#package/version`
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 # handle undefined PYTHON in `noarch: generic` outputs
 schema_version: 1
 
 context:
-  version: "28.10.1"
-  sqlglotrs_version: "0.12.0"
+  version: "30.8.0"
+  sqlglotrs_version: "0.13.0"
   PYTHON: $PYTHON
 
 recipe:
@@ -13,7 +13,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/s/sqlglot/sqlglot-${{ version }}.tar.gz
-  sha256: 66e0dae43b4bce23314b80e9aef41b8c88fea0e17ada62de095b45262084a8c5
+  sha256: 1c5f93fb742dd9aaa75eee6bb33a637794a858b9a86375fac23a2dc0f7bc127e
 
 build:
   number: 0
@@ -30,7 +30,7 @@ outputs:
         - pip
         - python ${{ python_min }}.*
         - setuptools_scm
-        - setuptools >=61.0
+        - setuptools
       run:
         - python >=${{ python_min }}
       run_constraints:
@@ -71,11 +71,8 @@ outputs:
           pip_check: true
           python_version: ${{ python_min }}.*
       - files:
-          recipe:
-            - test_sqlglotrs_version.py
           source:
             - tests/
-            - sqlglotrs/Cargo.toml
         requirements:
           run:
             - openjdk
@@ -85,11 +82,9 @@ outputs:
             - pytest
             - python-dateutil
             - python-duckdb >=0.6
-            - tomli
             - python ${{ python_min }}.*
         script:
-          - pytest -vvv --capture=tee-sys --color=yes --tb=long test_sqlglotrs_version.py
-          - pytest -vvv --capture=tee-sys --color=yes --tb=long -k "not test_token_repr" tests
+          - pytest -vvv --capture=tee-sys --color=yes --tb=long tests
 
 about:
   summary: An easily customizable SQL parser and transpiler
